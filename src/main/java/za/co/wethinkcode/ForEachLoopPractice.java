@@ -9,6 +9,9 @@ public class ForEachLoopPractice {
     public static double sumPrices(List<Double> prices) {
         double total = 0.0;
         // TODO: Write for-each loop over prices
+        for (double price : prices){
+            total += price;
+        }
         return total;
     }
 
@@ -16,6 +19,11 @@ public class ForEachLoopPractice {
     public static List<String> filterLongNames(List<String> names, int minLength) {
         List<String> result = new ArrayList<>();
         // TODO: Write for-each loop over names and add to result if length > minLength
+        for (String name : names){
+            if (name.length() > minLength){
+                result.add(name);
+            }
+        }
         return result;
     }
 
@@ -23,13 +31,23 @@ public class ForEachLoopPractice {
     public static int countOccurrences(List<String> categories, String targetCategory) {
         int count = 0;
         // TODO: Write for-each loop checking equality
+        for (String cate : categories){
+            if (cate.equalsIgnoreCase(targetCategory)){
+                count +=1;
+            }
+        }
         return count;
     }
 
     // 4. Check if all numbers are positive (> 0)
     public static boolean areAllPositive(List<Integer> numbers) {
-        if (numbers.isEmpty()) return false;
+        if (numbers.isEmpty()) {return false;}
         // TODO: Write for-each loop returning false immediately if any number <= 0
+        for (Integer number : numbers){
+            if (number <= 0) {
+                return false;
+            }
+        }
         return true;
     }
 
